@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f7a8c4" />
+  <title>Happy Birthday Dindaaaptri 🌸</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preload" as="image" href="assets/images/1.jpg" />
+  <link rel="preload" as="audio" href="assets/music/music.mp3" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       HALAMAN 1: OPENING
+  ═══════════════════════════════════════════════ -->
+  <section id="opening-page" class="page active">
+
+    <!-- Sakura canvas background -->
+    <canvas id="sakura-canvas"></canvas>
+
+    <!-- Glowing orbs background -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <!-- Opening card -->
+    <div class="opening-card">
+      <div class="card-glow"></div>
+
+      <div class="petal-icon">🌸</div>
+
+      <h1 class="opening-title">Happy Birthday</h1>
+      <h2 class="opening-name">Dindaaaptri</h2>
+
+      <div class="opening-date">
+        <span class="date-icon">🗓</span>
+        <span>21 July 2026</span>
+      </div>
+
+      <div class="opening-divider"></div>
+
+      <p class="opening-made">Made with <span class="heart-pulse">❤️</span> by DMR23</p>
+
+      <button id="open-gift-btn" class="gift-btn">
+        <span class="btn-icon">🎁</span>
+        <span class="btn-text">Open My Gift</span>
+        <div class="btn-ripple"></div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       HALAMAN 2: TIKTOK FEED
+  ═══════════════════════════════════════════════ -->
+  <section id="tiktok-page" class="page">
+
+    <!-- Sakura canvas for tiktok page -->
+    <canvas id="sakura-canvas-2"></canvas>
+
+    <!-- TikTok Feed Container -->
+    <div id="tiktok-feed">
+
+      <!-- Slide 1 -->
+      <div class="tiktok-slide" data-index="0">
+        <img class="slide-bg" src="assets/images/1.jpg" alt="" />
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <div class="slide-username">@dindaaaptri</div>
+          <div class="slide-caption">Surat Cinta Untuk Starla 🎵</div>
+          <div class="slide-music"><span class="music-note">♫</span> Surat Cinta Untuk Starla</div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="tiktok-slide" data-index="1">
+        <img class="slide-bg" src="assets/images/2.jpg" alt="" loading="lazy" />
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <div class="slide-username">@dindaaaptri</div>
+          <div class="slide-caption">Setiap senyummu adalah hadiah terindah 🌸</div>
+          <div class="slide-music"><span class="music-note">♫</span> Surat Cinta Untuk Starla</div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="tiktok-slide" data-index="2">
+        <img class="slide-bg" src="assets/images/3.jpg" alt="" loading="lazy" />
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <div class="slide-username">@dindaaaptri</div>
+          <div class="slide-caption">Kenangan yang tak akan terlupakan 💕</div>
+          <div class="slide-music"><span class="music-note">♫</span> Surat Cinta Untuk Starla</div>
+        </div>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="tiktok-slide" data-index="3">
+        <img class="slide-bg" src="assets/images/4.jpg" alt="" loading="lazy" />
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <div class="slide-username">@dindaaaptri</div>
+          <div class="slide-caption">Kamu selalu istimewa di hatiku 🌹</div>
+          <div class="slide-music"><span class="music-note">♫</span> Surat Cinta Untuk Starla</div>
+        </div>
+      </div>
+
+      <!-- Slide 5 -->
+      <div class="tiktok-slide" data-index="4">
+        <img class="slide-bg" src="assets/images/5.jpg" alt="" loading="lazy" />
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <div class="slide-username">@dindaaaptri</div>
+          <div class="slide-caption">Semoga hidupmu selalu penuh kebahagiaan ✨</div>
+          <div class="slide-music"><span class="music-note">♫</span> Surat Cinta Untuk Starla</div>
+        </div>
+      </div>
+
+      <!-- Slide 6 -->
+      <div class="tiktok-slide" data-index="5">
+        <img class="slide-bg" src="assets/images/6.jpg" alt="" loading="lazy" />
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <div class="slide-username">@dindaaaptri</div>
+          <div class="slide-caption">Happy Birthday, Cantik! 🎂🌸</div>
+          <div class="slide-music"><span class="music-note">♫</span> Surat Cinta Untuk Starla</div>
+        </div>
+        <!-- Persistent letter button at last slide — the ONE way forward -->
+        <button class="open-letter-fab" id="open-letter-fab">💌 Buka Surat</button>
+      </div>
+
+    </div><!-- /tiktok-feed -->
+
+    <!-- TikTok Right Sidebar -->
+    <div class="tiktok-sidebar">
+
+      <!-- Profile -->
+      <div class="sidebar-profile">
+        <div class="profile-img-wrap">
+          <img src="assets/images/1.jpg" alt="dindaaaptri" class="profile-img" />
+        </div>
+        <div class="follow-btn">+</div>
+      </div>
+
+      <!-- Like -->
+      <div class="sidebar-btn" id="like-btn">
+        <div class="sidebar-icon like-icon">❤️</div>
+        <div class="sidebar-label like-count">0</div>
+      </div>
+
+      <!-- Comment -->
+      <div class="sidebar-btn">
+        <div class="sidebar-icon">💬</div>
+        <div class="sidebar-label">Komentar</div>
+      </div>
+
+      <!-- Share -->
+      <div class="sidebar-btn">
+        <div class="sidebar-icon">↗️</div>
+        <div class="sidebar-label">Bagikan</div>
+      </div>
+
+      <!-- Save -->
+      <div class="sidebar-btn">
+        <div class="sidebar-icon">🔖</div>
+        <div class="sidebar-label">Simpan</div>
+      </div>
+
+      <!-- Music disc -->
+      <div class="sidebar-btn">
+        <div class="music-disc-wrap">
+          <div class="music-disc" id="music-disc">
+            <img src="assets/images/1.jpg" alt="music" class="disc-img" />
+            <div class="disc-center"></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /tiktok-sidebar -->
+
+    <!-- Double tap heart overlay -->
+    <div id="doubletap-heart" class="doubletap-heart">❤️</div>
+
+    <!-- Touch hearts container -->
+    <div id="touch-hearts"></div>
+
+    <!-- ═══════════════════════════════════════════
+         SURAT DIGITAL — popup modal (bukan halaman baru)
+         Dibuka lewat tombol "💌 Buka Surat" di foto ke-6.
+         Menutup surat mengembalikan user ke foto ke-6.
+    ═══════════════════════════════════════════ -->
+    <div class="letter-modal-overlay" id="letter-modal-overlay">
+      <div class="letter-container">
+
+        <!-- Amplop -->
+        <div class="envelope-wrap" id="envelope-wrap">
+          <div class="envelope" id="envelope">
+            <div class="envelope-flap" id="envelope-flap"></div>
+            <div class="envelope-body">
+              <div class="envelope-seal">🌸</div>
+              <p class="envelope-to">Untuk: <strong>Dindaaaptri</strong></p>
+              <p class="envelope-from">Dari: <strong>DMR23</strong></p>
+            </div>
+          </div>
+          <button class="open-letter-btn" id="open-letter-btn">Buka Surat 💌</button>
+        </div>
+
+        <!-- Isi Surat -->
+        <div class="letter-content" id="letter-content">
+          <div class="letter-paper">
+            <div class="letter-header">
+              <span class="letter-rose">🌸</span>
+              <h3>Untuk Dindaaaptri</h3>
+              <span class="letter-rose">🌸</span>
+            </div>
+            <div class="letter-body" id="letter-body"></div>
+            <div class="letter-footer">
+              <p>— DMR23</p>
+              <span>❤️</span>
+            </div>
+          </div>
+          <button class="next-section-btn" id="letter-next-btn">Lanjut ✨</button>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       HALAMAN 3: REASONS I LOVE YOU
+  ═══════════════════════════════════════════════ -->
+  <section id="reasons-page" class="page">
+
+    <canvas id="sakura-canvas-4"></canvas>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <div class="reasons-container">
+      <h2 class="reasons-title">🫙 Stoples Doaku Untukmu</h2>
+      <p class="reasons-subtitle">Klik kertas untuk membaca pesanku</p>
+
+      <div class="jar-wrap">
+        <div class="jar">
+          <div class="jar-top"></div>
+          <div class="jar-body" id="jar-body">
+            <!-- Papers injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <button class="next-section-btn" id="to-timeline-btn">Lihat Timeline 📅</button>
+    </div>
+
+    <!-- Popup message -->
+    <div class="popup-overlay" id="popup-overlay">
+      <div class="popup-card" id="popup-card">
+        <div class="popup-icon">💌</div>
+        <div class="popup-text" id="popup-text"></div>
+        <button class="popup-close" id="popup-close">Tutup ✕</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       HALAMAN 4: TIMELINE
+  ═══════════════════════════════════════════════ -->
+  <section id="timeline-page" class="page">
+
+    <canvas id="sakura-canvas-5"></canvas>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <div class="timeline-container">
+      <h2 class="timeline-title">💫 Perjalanan Kita</h2>
+
+      <div class="timeline">
+
+        <div class="timeline-item" data-aos>
+          <div class="timeline-dot">🌸</div>
+          <div class="timeline-card">
+            <div class="tl-year">Awal</div>
+            <h3>Pertama Kali Mengenalmu</h3>
+            <p>"aku tidak pernah menyangka kamu akan mencintai ku sedalam ini. Terima kasih karena sudah menerimaku, meskipun kamu tahu bagaimana kehidupan dan masa laluku. Walaupun sekarang kehidupan terasa hancur dan pada akhirnya aku tidak bisa memilikimu, aku akan tetap menyayangimu. Semoga kamu selalu bahagia, di mana pun dan bersama siapa pun nanti."</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos>
+          <div class="timeline-dot">💕</div>
+          <div class="timeline-card">
+            <div class="tl-year">Bersamamu</div>
+            <h3>Hari-Hari yang Membuatku Tersenyum</h3>
+            <p>Setiap momen bersamamu adalah kenangan yang ingin aku simpan selamanya di dalam hati.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos>
+          <div class="timeline-dot">🌹</div>
+          <div class="timeline-card">
+            <div class="tl-year">Kenangan</div>
+            <h3>Semua Kenangan yang Pernah Kita Buat</h3>
+            <p>Tawa, cerita, dan semua momen kecil yang kita lewati bersama — semuanya berarti buatku.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos>
+          <div class="timeline-dot">🎂</div>
+          <div class="timeline-card highlight-card">
+            <div class="tl-year">21 Juli 2026</div>
+            <h3>Happy Birthday! 🎉</h3>
+            <p>Semoga tahun ini membawa kebahagiaan yang lebih besar. Kamu layak mendapatkan semua yang terbaik.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="next-section-btn" id="to-ending-btn">Menuju Penutup 🎊</button>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       HALAMAN 5: PENUTUP
+  ═══════════════════════════════════════════════ -->
+  <section id="ending-page" class="page">
+
+    <canvas id="sakura-canvas-6"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <div class="ending-container">
+      <div class="ending-card">
+        <p class="ending-line-1">Thank You</p>
+        <p class="ending-line-2">for being part</p>
+        <p class="ending-line-3">of my story.</p>
+        <div class="ending-divider"></div>
+        <p class="ending-bday">Happy Birthday</p>
+        <p class="ending-name">Dindaaaptri <span>❤️</span></p>
+        <p class="ending-from">From DMR23</p>
+      </div>
+      <button class="replay-btn" id="replay-btn">
+        <span>🔄</span> Replay Memories
+      </button>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       AUDIO
+  ═══════════════════════════════════════════════ -->
+  <audio id="bg-music" loop>
+    <source src="assets/music/music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Music toggle button (global) -->
+  <button class="music-toggle" id="music-toggle" style="display:none">🎵</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
