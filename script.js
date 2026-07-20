@@ -40,7 +40,7 @@ class SakuraSystem {
     if (!this.canvas) return;
     this.ctx     = this.canvas.getContext('2d');
     this.petals  = [];
-    this.count   = 30;
+    this.count   = 18;
     this.running = true;
     this.rafId   = null;
     this.resize();
@@ -81,12 +81,12 @@ class SakuraSystem {
       x:       Math.random() * w,
       y:       -20,
       size:    Math.random() * 10 + 6,
-      speedX:  (Math.random() - 0.5) * 1.2,
-      speedY:  Math.random() * 1.5 + 0.8,
-      opacity: Math.random() * 0.6 + 0.3,
+      speedX:  (Math.random() - 0.5) * 0.4,
+      speedY:  Math.random() * 0.55 + 0.25,
+      opacity: Math.random() * 0.55 + 0.2,
       rotation: Math.random() * 360,
-      rotSpeed: (Math.random() - 0.5) * 3,
-      sway:    Math.random() * 2 - 1,
+      rotSpeed: (Math.random() - 0.5) * 0.6,
+      sway:    Math.random() * 1.2 - 0.6,
       swayT:   Math.random() * Math.PI * 2,
       color:   `hsl(${Math.random() * 20 + 340}, 80%, ${Math.random() * 20 + 75}%)`
     };
@@ -126,8 +126,8 @@ class SakuraSystem {
     ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
     this.petals.forEach(p => {
-      p.swayT += 0.02;
-      p.x     += p.speedX + Math.sin(p.swayT) * 0.5;
+      p.swayT += 0.008;
+      p.x     += p.speedX + Math.sin(p.swayT) * p.sway * 0.4;
       p.y     += p.speedY;
       p.rotation += p.rotSpeed;
 
@@ -259,11 +259,43 @@ function initTikTokPage() {
         currentSlide = parseInt(entry.target.dataset.index, 10);
         const onLastSlide = currentSlide === totalSlides - 1;
         letterFab.classList.toggle('show', onLastSlide);
+        document.querySelectorAll('.slide-dot').forEach(dot => {
+          dot.classList.toggle('active', parseInt(dot.dataset.dot, 10) === currentSlide);
+        });
+        revealCaption(currentSlide);
+
+        // Restart Ken Burns/fade effect fresh on the newly active slide only
+        slides.forEach(s => s.classList.remove('slide-active'));
+        void entry.target.offsetWidth; // force reflow so CSS animation restarts cleanly
+        entry.target.classList.add('slide-active');
       }
     });
   }, { root: feed, threshold: [0.6] });
 
   slides.forEach(slide => slideObserver.observe(slide));
+  revealCaption(0); // mulai animasi ketik untuk foto pertama segera
+  if (slides[0]) slides[0].classList.add('slide-active'); // fallback jika observer belum sempat trigger
+
+  /* ── Shield 2 overlay: button-only dismiss ── */
+  const swipeHint = $('swipe-hint-overlay');
+  if (swipeHint) {
+    spawnHintPetals();
+
+    function dismissHintAnimated() {
+      if (swipeHint.classList.contains('swipe-exit') || swipeHint.classList.contains('hide')) return;
+      swipeHint.classList.add('swipe-exit');
+      setTimeout(() => {
+        swipeHint.classList.add('hide');
+        swipeHint.classList.remove('swipe-exit');
+      }, 1050);
+    }
+
+    /* Button is the only way to dismiss */
+    const hintBtn = $('swipe-hint-btn');
+    if (hintBtn) {
+      hintBtn.addEventListener('click', dismissHintAnimated);
+    }
+  }
 
   /* Letter modal listeners only need to be wired once */
   initLetterModal();
@@ -271,8 +303,8 @@ function initTikTokPage() {
   /* Keyboard nav (desktop) — scrolls to target slide via native scroll */
   document.addEventListener('keydown', e => {
     if (!pages.tiktok.classList.contains('active')) return;
-    if (e.key === 'ArrowDown') goToSlide(Math.min(currentSlide + 1, totalSlides - 1));
-    if (e.key === 'ArrowUp')   goToSlide(Math.max(currentSlide - 1, 0));
+    if (e.key === 'ArrowRight') goToSlide(Math.min(currentSlide + 1, totalSlides - 1));
+    if (e.key === 'ArrowLeft')  goToSlide(Math.max(currentSlide - 1, 0));
   });
 
   /* Tap interactions: heart particles on every tap, big heart + like on double tap */
@@ -288,10 +320,51 @@ function initTikTokPage() {
   initCaptionMarquees();
 }
 
+/* ── Shield 2 sakura: unified duration matching canvas sakura on Shield 1 & Last ── */
+function spawnHintPetals() {
+  const container = $('swipe-hint-petals');
+  if (!container || container.dataset.spawned) return;
+  container.dataset.spawned = '1';
+
+  /* Background layer: small, faint — duration 28–44s (matches canvas slow petals) */
+  const bgEmojis = ['🌸', '🌸', '🌸', '🌺', '🌷'];
+  const bgCount = 12;
+  for (let i = 0; i < bgCount; i++) {
+    const p = document.createElement('span');
+    p.className = 'hint-petal layer-bg';
+    p.textContent = bgEmojis[i % bgEmojis.length];
+    p.style.left             = (Math.random() * 105 - 2) + '%';
+    p.style.fontSize         = (8 + Math.random() * 7) + 'px';
+    p.style.opacity          = '0';
+    /* 28–44s: same visual speed as canvas sakura slow end (~0.25 px/frame) */
+    const durBG = 28 + Math.random() * 16;
+    p.style.animationDuration = durBG + 's';
+    p.style.animationDelay   = -(Math.random() * durBG) + 's';
+    container.appendChild(p);
+  }
+
+  /* Foreground layer: slightly bigger — duration 26–40s (matches canvas mid speed) */
+  const fgEmojis = ['🌸', '🌺', '🌷'];
+  const fgCount = 5;
+  for (let i = 0; i < fgCount; i++) {
+    const p = document.createElement('span');
+    p.className = 'hint-petal layer-fg';
+    p.textContent = fgEmojis[i % fgEmojis.length];
+    p.style.left             = (Math.random() * 102 - 1) + '%';
+    p.style.fontSize         = (16 + Math.random() * 10) + 'px';
+    p.style.opacity          = '0';
+    /* 26–40s: matches canvas mid-range (~0.38 px/frame avg, 900px/~35s) */
+    const durFG = 26 + Math.random() * 14;
+    p.style.animationDuration = durFG + 's';
+    p.style.animationDelay   = -(Math.random() * durFG) + 's';
+    container.appendChild(p);
+  }
+}
+
 function goToSlide(index) {
   const slides = document.querySelectorAll('.tiktok-slide');
   if (slides[index]) {
-    slides[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    slides[index].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
   }
 }
 
@@ -388,17 +461,47 @@ function syncDiscWithAudio() {
   update();
 }
 
-/* ── Caption marquee: wraps each caption in a seamless scrolling track ── */
+/* ── Caption: cinematic text-reveal (mengetik perlahan selama 5 detik) ── */
+let captionRevealFrame = null;
+let captionRevealedSlide = -1;
+
 function initCaptionMarquees() {
-  document.querySelectorAll('.slide-caption').forEach(cap => {
-    if (cap.querySelector('.marquee-track')) return; // already wrapped
-    const text = cap.textContent.trim();
-    cap.innerHTML =
-      '<span class="marquee-track">' +
-        '<span class="marquee-item">' + text + '</span>' +
-        '<span class="marquee-item">' + text + '</span>' +
-      '</span>';
-  });
+  // Caption sudah kosong di HTML (data-full-text menyimpan teks aslinya);
+  // tidak perlu setup tambahan di sini, revealCaption() yang mengisi teksnya.
+}
+
+function revealCaption(index) {
+  if (captionRevealedSlide === index) return; // sudah/lagi tampil, jangan restart
+  captionRevealedSlide = index;
+  if (captionRevealFrame) cancelAnimationFrame(captionRevealFrame);
+
+  const slide = document.querySelector('.tiktok-slide[data-index="' + index + '"]');
+  const cap = slide && slide.querySelector('.slide-caption');
+  if (!cap) return;
+
+  const fullText = cap.dataset.fullText || '';
+  const totalChars = fullText.length;
+  if (totalChars === 0) { cap.textContent = ''; return; }
+
+  const duration = 5000; // 5 detik total dari awal sampai akhir kalimat
+  const startTime = performance.now();
+  cap.textContent = '';
+  cap.classList.add('caption-typing');
+
+  function tick(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const chars = Math.round(progress * totalChars);
+    cap.textContent = fullText.slice(0, chars);
+    if (progress < 1) {
+      cap.innerHTML = fullText.slice(0, chars) + '<span class="caption-cursor"></span>';
+      captionRevealFrame = requestAnimationFrame(tick);
+    } else {
+      cap.textContent = fullText; // pastikan teks akhir utuh, kursor hilang
+      cap.classList.remove('caption-typing');
+      captionRevealFrame = null;
+    }
+  }
+  captionRevealFrame = requestAnimationFrame(tick);
 }
 
 /* ════════════════════════════════════════════════════

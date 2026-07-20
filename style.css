@@ -281,18 +281,20 @@ canvas {
   overflow: hidden;
 }
 
-/* Feed — native vertical scroll with CSS scroll-snap (TikTok-style) */
+/* Feed — native horizontal scroll with CSS scroll-snap (swipe kanan-kiri) */
 #tiktok-feed {
   position: absolute;
   inset: 0;
   height: 100%;
   width: 100%;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scroll-snap-type: y mandatory;
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
+  overscroll-behavior-x: contain;
 }
 /* Hide scrollbar for feed (keeps TikTok look) */
 #tiktok-feed::-webkit-scrollbar { display: none; }
@@ -300,6 +302,7 @@ canvas {
 
 .tiktok-slide {
   position: relative;
+  flex: 0 0 100%;
   width: 100%;
   height: 100%;
   scroll-snap-align: start;
@@ -308,8 +311,9 @@ canvas {
 }
 
 /* Photo — real <img>, in normal flow (not absolute) so it never
-   fights the scroll container's layout. Completely static: no zoom,
-   no pulsing, no back-and-forth motion — just a clean, still photo. */
+   fights the scroll container's layout. Cinematic but gentle: slow
+   one-way Ken Burns zoom + soft fade/blur-in when a slide becomes
+   active. No shaking, no back-and-forth, no restart on small swipes. */
 .slide-bg {
   display: block;
   position: relative;
@@ -317,7 +321,19 @@ canvas {
   height: 100%;
   object-fit: cover;
   backface-visibility: hidden;
-  transform: translateZ(0);
+  transform: translateZ(0) scale(1);
+  opacity: 0;
+  filter: blur(6px);
+  transition: opacity 900ms ease, filter 900ms ease;
+}
+.tiktok-slide.slide-active .slide-bg {
+  opacity: 1;
+  filter: blur(0);
+  animation: kenBurnsZoom 14s ease-out forwards;
+}
+@keyframes kenBurnsZoom {
+  from { transform: translateZ(0) scale(1); }
+  to   { transform: translateZ(0) scale(1.08); }
 }
 
 .slide-overlay {
@@ -350,28 +366,31 @@ canvas {
   text-shadow: 0 1px 4px rgba(0,0,0,0.5);
 }
 .slide-caption {
-  font-size: 14px;
-  color: rgba(255,255,255,0.9);
-  line-height: 1.5;
+  font-size: 14.5px;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 500;
+  color: rgba(255,255,255,0.95);
+  line-height: 1.6;
   margin-bottom: 10px;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
-  overflow: hidden;
-  white-space: nowrap;
-  mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  max-width: 92%;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.55);
+  white-space: normal;
+  word-wrap: break-word;
+  min-height: 1.6em;
 }
-.marquee-track {
-  display: inline-flex;
-  width: max-content;
-  animation: marqueeScroll 16s linear infinite;
-}
-.marquee-item {
+.slide-caption .caption-cursor {
   display: inline-block;
-  padding-right: 48px;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  background: rgba(255,255,255,0.85);
+  vertical-align: -0.15em;
+  animation: captionCursorBlink 800ms steps(1) infinite;
 }
-@keyframes marqueeScroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+@keyframes captionCursorBlink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
 }
 .slide-music {
   display: inline-flex;
@@ -515,15 +534,17 @@ canvas {
   overflow: hidden;
   border: 3px solid rgba(255,255,255,0.8);
   position: relative;
-  animation: discSpin 4s linear infinite;
+  animation: discSpin 10s linear infinite;
   box-shadow: 0 0 0 2px rgba(0,0,0,0.3);
+  will-change: transform;
+  backface-visibility: hidden;
 }
 .music-disc.disc-paused {
   animation-play-state: paused;
 }
 @keyframes discSpin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  from { transform: rotate3d(0, 0, 1, 0deg); }
+  to   { transform: rotate3d(0, 0, 1, 360deg); }
 }
 .disc-img {
   width: 100%;
@@ -561,6 +582,237 @@ canvas {
   40%  { transform: translate(-50%, -50%) scale(1.4); opacity: 1; }
   70%  { transform: translate(-50%, -50%) scale(1);   opacity: 1; }
   100% { transform: translate(-50%, -50%) scale(1);   opacity: 0; }
+}
+
+/* Dot indicator — shows how many photos remain to swipe through */
+.slide-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+  z-index: 15;
+  pointer-events: none;
+}
+.slide-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  transition: all 250ms var(--ease-spring, ease);
+}
+.slide-dot.active {
+  background: #fff;
+  width: 18px;
+  border-radius: 3px;
+  box-shadow: 0 0 6px rgba(255,255,255,0.6);
+}
+
+/* Swipe hint overlay — cinematic pink romantic opening, sakura petals,
+   glassmorphism card, shown once on first entry to guide the swipe */
+/* ═══════════════════════════════════════════════════════════
+   OPENING SHIELD — CINEMATIC PREMIUM REDESIGN
+   ═══════════════════════════════════════════════════════════ */
+
+.swipe-hint-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Deep romantic gradient — layered warm pinks */
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 30%, rgba(255,182,210,0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 20% 80%, rgba(220,80,140,0.20) 0%, transparent 65%),
+    linear-gradient(160deg, #c2185b 0%, #e91e8c 38%, #f06292 65%, #fce4ec 100%);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1),
+              visibility 1.2s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+  will-change: opacity;
+}
+.swipe-hint-overlay.swipe-exit {
+  transform: translateX(-105%);
+  opacity: 0;
+}
+.swipe-hint-overlay.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-105%);
+}
+
+/* ── Deep ambient glow — breathes slowly ── */
+.swipe-hint-glow {
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(circle at 45% 40%, rgba(255,255,255,0.30) 0%, transparent 55%),
+    radial-gradient(circle at 70% 70%, rgba(255,150,190,0.18) 0%, transparent 50%);
+  filter: blur(30px);
+  animation: shieldGlowBreathe 9s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes shieldGlowBreathe {
+  0%, 100% { opacity: 0.5;  transform: scale(1);    }
+  45%      { opacity: 0.85; transform: scale(1.06); }
+  70%      { opacity: 0.65; transform: scale(1.02); }
+}
+
+/* ── Cinematic vignette edges ── */
+.swipe-hint-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(120,20,60,0.35) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Slow-drifting background blur orbs ── */
+.swipe-hint-overlay::after {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  filter: blur(60px);
+  top: -80px; left: -60px;
+  animation: shieldOrbDrift 18s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes shieldOrbDrift {
+  0%   { transform: translate(0,    0)    scale(1);    opacity: 0.5; }
+  33%  { transform: translate(60px, 40px) scale(1.1); opacity: 0.7; }
+  66%  { transform: translate(20px, 80px) scale(0.95); opacity: 0.4; }
+  100% { transform: translate(80px, 20px) scale(1.05); opacity: 0.6; }
+}
+
+/* ── Sakura petal container ── */
+.swipe-hint-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Individual petal — cinematic float system ── */
+.hint-petal {
+  position: absolute;
+  top: -5%;
+  opacity: 0;
+  will-change: transform, opacity;
+  /* animation-duration, animation-delay, font-size, left set per element in JS */
+  animation-name: hintPetalFloat;
+  animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  animation-iteration-count: infinite;
+}
+
+/* Background layer petals — slow, very subtle */
+.hint-petal.layer-bg {
+  animation-name: hintPetalFloatBG;
+  animation-timing-function: ease-in-out;
+}
+
+/* Foreground layer petals — slightly more visible, still slow */
+.hint-petal.layer-fg {
+  animation-name: hintPetalFloatFG;
+  animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+/* Background: tiny, faint — same slow drift as canvas sakura Shield 1/Last */
+@keyframes hintPetalFloatBG {
+  0%   { transform: translateY(0vh)    translateX(0px)   rotate(0deg);   opacity: 0;    }
+  8%   { opacity: 0.32; }
+  25%  { transform: translateY(22vh)   translateX(-8px)  rotate(6deg);   opacity: 0.28; }
+  50%  { transform: translateY(50vh)   translateX(10px)  rotate(14deg);  opacity: 0.26; }
+  75%  { transform: translateY(78vh)   translateX(-5px)  rotate(22deg);  opacity: 0.18; }
+  92%  { opacity: 0.08; }
+  100% { transform: translateY(108vh)  translateX(6px)   rotate(30deg);  opacity: 0;    }
+}
+
+/* Foreground: slightly larger, natural wind sway — matches canvas speedY avg */
+@keyframes hintPetalFloatFG {
+  0%   { transform: translateY(0vh)    translateX(0px)   rotate(-4deg);  opacity: 0;    }
+  6%   { opacity: 0.50; }
+  20%  { transform: translateY(18vh)   translateX(10px)  rotate(4deg);   opacity: 0.50; }
+  40%  { transform: translateY(40vh)   translateX(-7px)  rotate(12deg);  opacity: 0.44; }
+  55%  { transform: translateY(58vh)   translateX(12px)  rotate(18deg);  opacity: 0.36; }
+  70%  { transform: translateY(76vh)   translateX(-4px)  rotate(26deg);  opacity: 0.24; }
+  88%  { opacity: 0.10; }
+  100% { transform: translateY(108vh)  translateX(5px)   rotate(34deg);  opacity: 0;    }
+}
+
+/* Glassmorphism card — premium entrance */
+.swipe-hint-card {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px 32px 36px;
+  max-width: 310px;
+  width: 86%;
+  background: rgba(255,255,255,0.13);
+  border: 1px solid rgba(255,255,255,0.32);
+  border-radius: 28px;
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow:
+    0 8px 40px rgba(0,0,0,0.22),
+    0 1px 0 rgba(255,255,255,0.25) inset,
+    0 -1px 0 rgba(0,0,0,0.08) inset;
+  animation: hintCardEnter 1.1s cubic-bezier(0.34, 1.3, 0.64, 1) both;
+}
+@keyframes hintCardEnter {
+  0%   { opacity: 0; transform: translateY(32px) scale(0.90); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+.swipe-hint-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.28);
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+/* ── Button ── */
+.swipe-hint-btn {
+  display: block;
+  margin-top: 22px;
+  padding: 13px 30px;
+  background: rgba(255,255,255,0.20);
+  border: 1.5px solid rgba(255,255,255,0.50);
+  border-radius: 50px;
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 280ms ease, transform 180ms ease, box-shadow 280ms ease;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.18);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.14);
+  animation: hintBtnFadeIn 1.8s ease both;
+}
+@keyframes hintBtnFadeIn {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0);    }
+}
+.swipe-hint-btn:hover {
+  background: rgba(255,255,255,0.30);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.20);
+}
+.swipe-hint-btn:active {
+  transform: scale(0.96);
+  background: rgba(255,255,255,0.36);
 }
 
 /* Touch/tap heart particles — scatter randomly from the tap point using

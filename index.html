@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f7a8c4" />
-  <title>Happy Birthday Dindaaaptri 🌸</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Happy Birthday Dinda Putri Dwi Agustin 🌸</title>
+  <link rel="stylesheet" href="style.css?v=gentle-opening" />
   <link rel="preload" as="image" href="assets/images/1.jpg" />
   <link rel="preload" as="audio" href="assets/music/music.mp3" />
 </head>
@@ -31,7 +31,7 @@
       <div class="petal-icon">🌸</div>
 
       <h1 class="opening-title">Happy Birthday</h1>
-      <h2 class="opening-name">Dindaaaptri</h2>
+      <h2 class="opening-name">Dinda Putri Dwi Agustin</h2>
 
       <div class="opening-date">
         <span class="date-icon">🗓</span>
@@ -67,7 +67,7 @@
         <div class="slide-overlay"></div>
         <div class="slide-content">
           <div class="slide-username">@dindaaaptri</div>
-          <div class="slide-caption">Surat Cinta Untuk Starla 🎵</div>
+          <div class="slide-caption" data-full-text="Awal dari sebuah cerita, saat aku mulai mengenal seseorang yang begitu berarti."></div>
           <div class="slide-music"><span class="music-note">♫</span> Surat Cinta Untuk Starla</div>
         </div>
       </div>
@@ -78,7 +78,7 @@
         <div class="slide-overlay"></div>
         <div class="slide-content">
           <div class="slide-username">@dindaaaptri</div>
-          <div class="slide-caption">Setiap senyummu adalah hadiah terindah 🌸</div>
+          <div class="slide-caption" data-full-text="Terima kasih sudah hadir dan membuat hari-hariku terasa lebih indah."></div>
           <div class="slide-music"><span class="music-note">♫</span> Surat Cinta Untuk Starla</div>
         </div>
       </div>
@@ -89,7 +89,7 @@
         <div class="slide-overlay"></div>
         <div class="slide-content">
           <div class="slide-username">@dindaaaptri</div>
-          <div class="slide-caption">Kenangan yang tak akan terlupakan 💕</div>
+          <div class="slide-caption" data-full-text="Walaupun perjalanan kita tidak selalu mudah, setiap kenangan bersamamu tetap berharga."></div>
           <div class="slide-music"><span class="music-note">♫</span> Surat Cinta Untuk Starla</div>
         </div>
       </div>
@@ -100,7 +100,7 @@
         <div class="slide-overlay"></div>
         <div class="slide-content">
           <div class="slide-username">@dindaaaptri</div>
-          <div class="slide-caption">Kamu selalu istimewa di hatiku 🌹</div>
+          <div class="slide-caption" data-full-text="Aku mungkin tidak sempurna, tapi aku selalu menghargai setiap momen bersamamu."></div>
           <div class="slide-music"><span class="music-note">♫</span> Surat Cinta Untuk Starla</div>
         </div>
       </div>
@@ -111,7 +111,7 @@
         <div class="slide-overlay"></div>
         <div class="slide-content">
           <div class="slide-username">@dindaaaptri</div>
-          <div class="slide-caption">Semoga hidupmu selalu penuh kebahagiaan ✨</div>
+          <div class="slide-caption" data-full-text="Jika suatu hari jalan kita berbeda, aku tetap akan mengingat semua kebaikanmu."></div>
           <div class="slide-music"><span class="music-note">♫</span> Surat Cinta Untuk Starla</div>
         </div>
       </div>
@@ -122,7 +122,7 @@
         <div class="slide-overlay"></div>
         <div class="slide-content">
           <div class="slide-username">@dindaaaptri</div>
-          <div class="slide-caption">Happy Birthday, Cantik! 🎂🌸</div>
+          <div class="slide-caption" data-full-text="Terima kasih sudah menjadi bagian dari perjalanan hidupku ❤️"></div>
           <div class="slide-music"><span class="music-note">♫</span> Surat Cinta Untuk Starla</div>
         </div>
         <!-- Persistent letter button at last slide — the ONE way forward -->
@@ -178,6 +178,26 @@
 
     </div><!-- /tiktok-sidebar -->
 
+    <!-- Dot indicator: menunjukkan sisa foto yang belum digeser -->
+    <div class="slide-dots" id="slide-dots">
+      <span class="slide-dot active" data-dot="0"></span>
+      <span class="slide-dot" data-dot="1"></span>
+      <span class="slide-dot" data-dot="2"></span>
+      <span class="slide-dot" data-dot="3"></span>
+      <span class="slide-dot" data-dot="4"></span>
+      <span class="slide-dot" data-dot="5"></span>
+    </div>
+
+    <!-- Swipe hint overlay: opening cinematic pink romantic, sakura jatuh, glassmorphism -->
+    <div class="swipe-hint-overlay" id="swipe-hint-overlay">
+      <div class="swipe-hint-glow"></div>
+      <div class="swipe-hint-petals" id="swipe-hint-petals"></div>
+      <div class="swipe-hint-card">
+        <p class="swipe-hint-title">✨ Sebuah Cerita Untukmu ✨</p>
+        <button class="swipe-hint-btn" id="swipe-hint-btn">Mulai Lihat ❤️</button>
+      </div>
+    </div>
+
     <!-- Double tap heart overlay -->
     <div id="doubletap-heart" class="doubletap-heart">❤️</div>
 
@@ -198,7 +218,7 @@
             <div class="envelope-flap" id="envelope-flap"></div>
             <div class="envelope-body">
               <div class="envelope-seal">🌸</div>
-              <p class="envelope-to">Untuk: <strong>Dindaaaptri</strong></p>
+              <p class="envelope-to">Untuk: <strong>Dinda Putri Dwi Agustin</strong></p>
               <p class="envelope-from">Dari: <strong>DMR23</strong></p>
             </div>
           </div>
@@ -210,7 +230,7 @@
           <div class="letter-paper">
             <div class="letter-header">
               <span class="letter-rose">🌸</span>
-              <h3>Untuk Dindaaaptri</h3>
+              <h3>Untuk Dinda Putri Dwi Agustin</h3>
               <span class="letter-rose">🌸</span>
             </div>
             <div class="letter-body" id="letter-body"></div>
@@ -337,7 +357,7 @@
         <p class="ending-line-3">of my story.</p>
         <div class="ending-divider"></div>
         <p class="ending-bday">Happy Birthday</p>
-        <p class="ending-name">Dindaaaptri <span>❤️</span></p>
+        <p class="ending-name">Dinda Putri Dwi Agustin <span>❤️</span></p>
         <p class="ending-from">From DMR23</p>
       </div>
       <button class="replay-btn" id="replay-btn">
